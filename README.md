@@ -65,7 +65,7 @@ export MAIL_FROM="remetente@exemplo.com"
 
 ```bash
 curl -X POST localhost:8082/email -H "Content-Type: application/json" \
-  -d '{"nomeTarefa":"Reunião","descricao":"Alinhamento","dataEvento":"2027-01-10T09:00:00","emailUsuario":"voce@exemplo.com"}'
+  -d '{"nomeTarefa":"Reunião","descricao":"Alinhamento","dataEvento":"10-01-2027 09:00:00","emailUsuario":"voce@exemplo.com"}'
 ```
 
 > Para testar sem enviar e-mail de verdade, use um SMTP falso como o [MailHog](https://github.com/mailhog/MailHog) (`localhost:1025`).
