@@ -51,7 +51,13 @@ git clone https://github.com/moronioliveira/notificacao.git
 cd notificacao
 ```
 
-Edite `src/main/resources/application.yaml` com o usuário/senha SMTP e o remetente (`envio.email.remetente`) e rode:
+Configure as variáveis de ambiente (nenhuma credencial fica no código) e rode:
+
+```bash
+export MAIL_USERNAME="seu-usuario-smtp"
+export MAIL_PASSWORD="senha-de-app-smtp"
+export MAIL_FROM="remetente@exemplo.com"
+```
 
 ```bash
 ./gradlew bootRun        # http://localhost:8082
@@ -66,7 +72,7 @@ curl -X POST localhost:8082/email -H "Content-Type: application/json" \
 
 ## Estado atual e próximos passos
 
-- [ ] Credenciais SMTP por variáveis de ambiente, fora do arquivo versionado.
+- [x] Credenciais SMTP e remetente lidos de variáveis de ambiente (`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`).
 - [ ] Ser chamado automaticamente pelo agendador (job `@Scheduled`) — ver o roadmap em [`agendador-tarefas`](https://github.com/moronioliveira/agendador-tarefas).
 - [ ] Envio assíncrono com fila (RabbitMQ/Kafka) e *retry* para não perder lembretes se o SMTP cair.
 - [ ] Testes com GreenMail/MailHog.
